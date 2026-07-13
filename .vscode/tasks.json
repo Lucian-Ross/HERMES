@@ -1,0 +1,23 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compilar HERMES",
+            "type": "shell",
+            "command": "javac",
+            "args": ["-cp", "lib/*", "-d", "bin", "src/hermes/*.java"],
+            "group": "build",
+            "presentation": { "reveal": "always" },
+            "problemMatcher": "$javac"
+        },
+        {
+            "label": "Ejecutar HERMES",
+            "type": "shell",
+            "command": "java",
+            "args": ["-cp", "bin;lib/*", "-Djava.library.path=lib", "hermes.Main"],
+            "group": "test",
+            "dependsOn": "Compilar HERMES",
+            "presentation": { "reveal": "always" }
+        }
+    ]
+}
